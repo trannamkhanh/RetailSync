@@ -106,6 +106,57 @@ public sealed class Pb51VietnameseDisplayTests
     }
 
     [Theory]
+    [InlineData("OPEN", "Đang mở")]
+    [InlineData("RESOLVED", "Đã xử lý")]
+    [InlineData("CLOSED", "CLOSED")]
+    [InlineData("UNKNOWN_ALERT_STATUS", "UNKNOWN_ALERT_STATUS")]
+    public void AlertStatus_MapsServerCodesAndKeepsUnknownCode(string code, string expected)
+    {
+        Assert.Equal(expected, ConsoleDisplayNames.AlertStatus(code));
+    }
+
+    [Theory]
+    [InlineData("SALE", "Bán hàng")]
+    [InlineData("RETURN", "Trả hàng")]
+    [InlineData("CANCELLATION", "Hủy đơn")]
+    [InlineData("UNKNOWN_TXN_TYPE", "UNKNOWN_TXN_TYPE")]
+    public void TransactionType_MapsServerCodesAndKeepsUnknownCode(string code, string expected)
+    {
+        Assert.Equal(expected, ConsoleDisplayNames.TransactionType(code));
+    }
+
+    [Theory]
+    [InlineData("OK", "Thành công")]
+    [InlineData("CANCELLED", "Đã hủy")]
+    [InlineData("APPLIED", "APPLIED")]
+    [InlineData("UNKNOWN_TXN_STATUS", "UNKNOWN_TXN_STATUS")]
+    public void TransactionStatus_MapsServerCodesAndKeepsUnknownCode(string code, string expected)
+    {
+        Assert.Equal(expected, ConsoleDisplayNames.TransactionStatus(code));
+    }
+
+    [Theory]
+    [InlineData("PENDING", "Chờ gửi")]
+    [InlineData("SENT", "Đang gửi")]
+    [InlineData("ACKED", "Đã xác nhận")]
+    [InlineData("FAILED", "Thất bại")]
+    [InlineData("UNKNOWN_SYNC_STATUS", "UNKNOWN_SYNC_STATUS")]
+    public void SyncStatus_MapsServerCodesAndKeepsUnknownCode(string code, string expected)
+    {
+        Assert.Equal(expected, ConsoleDisplayNames.SyncStatus(code));
+    }
+
+    [Theory]
+    [InlineData("COMPLETED", "hoàn tất")]
+    [InlineData("RUNNING", "đang chạy")]
+    [InlineData("FAILED", "thất bại")]
+    [InlineData("UNKNOWN_JOB_STATUS", "UNKNOWN_JOB_STATUS")]
+    public void JobStatus_MapsServerCodesAndKeepsUnknownCode(string code, string expected)
+    {
+        Assert.Equal(expected, ConsoleDisplayNames.JobStatus(code));
+    }
+
+    [Theory]
     [InlineData("DUPLICATE_IGNORED", "Giao dịch đã được ghi trước đó")]
     [InlineData("CONFLICT", "Trùng mã giao dịch nhưng khác nội dung")]
     [InlineData("INSUFFICIENT_STOCK", "Không đủ tồn kho")]

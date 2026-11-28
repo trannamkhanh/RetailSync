@@ -25,7 +25,6 @@ public static class ConsoleDisplayNames
     private static readonly Dictionary<string, string> AlertStatuses = new(StringComparer.Ordinal)
     {
         ["OPEN"] = "Đang mở",
-        ["CLOSED"] = "Đã đóng",
         ["RESOLVED"] = "Đã xử lý",
     };
 
@@ -69,7 +68,6 @@ public static class ConsoleDisplayNames
 
     private static readonly Dictionary<string, string> TransactionStatuses = new(StringComparer.OrdinalIgnoreCase)
     {
-        ["APPLIED"] = "Đã ghi nhận",
         ["CANCELLED"] = "Đã hủy",
         ["OK"] = "Thành công",
     };
@@ -77,6 +75,7 @@ public static class ConsoleDisplayNames
     private static readonly Dictionary<string, string> SyncStatuses = new(StringComparer.OrdinalIgnoreCase)
     {
         ["PENDING"] = "Chờ gửi",
+        ["SENT"] = "Đang gửi",
         ["ACKED"] = "Đã xác nhận",
         ["FAILED"] = "Thất bại",
     };
